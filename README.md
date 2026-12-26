@@ -1,6 +1,6 @@
 # b2c-cli-stack
 
-An omp and Claude Code plugin that gives the agent the Salesforce B2C Commerce CLI skills without loading them into the session context. It follows the design of [b2c-stack](https://github.com/dlutsyk/b2c-stack).
+An omp and Claude Code plugin that gives the agent the Salesforce B2C Commerce CLI skills without loading them into the session context.
 
 ## How it works
 
