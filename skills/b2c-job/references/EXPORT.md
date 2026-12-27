@@ -99,7 +99,7 @@ mv migrations/<GENERATED_EXPORT_DIR> migrations/20260815T120000-update-site-desc
 b2c job import-set --dry-run
 ```
 
-Do not require a temporary directory and copy step for export-based migrations. Never export over an existing or applied archive. See `skill://b2c-import-set-migrations` for naming, trimming, retry, and deployment rules, and `skill://b2c-site-import-export` for valid archive structure.
+Do not require a temporary directory and copy step for export-based migrations. Never export over an existing or applied archive. See `skill://b2c-site-import-export` for valid archive structure.
 
 #### Available Data Units
 

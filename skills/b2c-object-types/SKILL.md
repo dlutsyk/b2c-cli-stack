@@ -105,17 +105,15 @@ b2c object-types apply site-data/meta/system-objecttype-extensions.xml -t Produc
 
 ## Limits — When to Use a Site Import Instead
 
-- **Enum values can't be written through the API.** `valueDefinitions` is ignored on create and update. Use `apply --import`, or `meta/system-objecttype-extensions.xml` with `b2c job import` (see `skill://b2c-metadata`). A metadata import replaces an attribute's whole value list, so include every value you want to keep. You can read the values with `attributes get`.
+- **Enum values can't be written through the API.** `valueDefinitions` is ignored on create and update. Use `apply --import`, or `meta/system-objecttype-extensions.xml` with `b2c job import`. A metadata import replaces an attribute's whole value list, so include every value you want to keep. You can read the values with `attributes get`.
 - **Custom object types aren't supported.** Use `custom-objecttype-definitions.xml` instead.
 - **The value type can't change** after an attribute is created. Delete the attribute and recreate it, which removes its stored values.
 - **`create --replace` replaces the whole definition.** Properties you leave out are reset to their defaults. Use `update` for partial changes.
 - **System attributes** can't be deleted, but they can be assigned to custom groups.
 - **Script API IntelliSense** for `obj.custom.*` is generated from these definitions with `b2c setup ide vscode-types --custom-attributes` (`skill://b2c-config`).
-- For changes that must be repeatable across environments (CI, many sandboxes), keep metadata XML in an import set (`skill://b2c-import-set-migrations`). `apply --dry-run` shows how an instance differs from that XML.
+- For changes that must be repeatable across environments (CI, many sandboxes), keep metadata XML in an import set. `apply --dry-run` shows how an instance differs from that XML.
 
 ## Related Skills
 
-- `skill://b2c-metadata` - Metadata XML for attributes, enum values, custom objects, and preferences
-- `skill://b2c-import-set-migrations` - Repeatable metadata changes through import sets
 - `skill://b2c-site-import-export` - Importing site archives
 - `skill://b2c-config` - Resolving instance and credential configuration

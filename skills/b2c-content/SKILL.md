@@ -74,7 +74,7 @@ b2c content export homepage \
   --output migrations/20260815T120000-update-homepage
 ```
 
-For a site-private library, configure or pass `--site-library`. Do not require a temporary directory and copy step. Never write into an existing or applied migration. See `skill://b2c-import-set-migrations` for archive identity, trimming, and deployment rules.
+For a site-private library, configure or pass `--site-library`. Do not require a temporary directory and copy step. Never write into an existing or applied migration.
 
 ### List Content
 
@@ -171,7 +171,6 @@ See `b2c content --help` for a full list of available commands and options in th
 
 ## Related Skills
 
-- `skill://b2c-import-set-migrations` - Ordered, idempotent migrations built from focused content exports
 - `skill://b2c-site-import-export` - Site archive import/export operations
 - `skill://b2c-webdav` - Low-level file operations on content libraries
 - `skill://b2c-config` - Configuration and credential management

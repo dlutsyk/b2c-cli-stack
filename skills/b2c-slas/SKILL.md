@@ -267,5 +267,4 @@ See `b2c slas --help` for a full list of available commands and options in the `
 
 ## Related Skills
 
-- `skill://b2c-custom-api-development` - Creating Custom APIs that require SLAS authentication
 - `skill://b2c-scapi-custom` - Checking Custom API registration status

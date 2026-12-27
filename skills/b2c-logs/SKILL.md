@@ -194,7 +194,7 @@ The `<prefix>` segment is the **first argument** passed to `Logger.getLogger(pre
 | `Logger.getLogger('PimTaxImport', 'tax')`         | `custom-PimTaxImport-*.log`     | `--filter custom-PimTaxImport`     |
 | `Logger.getLogger('orderexport', 'export')`       | `custom-orderexport-*.log`      | `--filter custom-orderexport`      |
 
-(The second argument is the log _category_, used for configuration; it does not appear in the file name.) For the authoring side — how to create these loggers — see the `skill://b2c-logging` skill.
+(The second argument is the log _category_, used for configuration; it does not appear in the file name.)
 
 > **Note:** `--filter` does a **prefix (starts-with) match** on a file's log category, not an exact match — so `--filter custom-` sweeps every `custom-*` file, and `--filter custom-Payment` also matches `custom-PaymentProcessor`. The filter also matches the start of the file name. The category stops at the _second_ dash, so a file named `custom-payment-gateway-*.log` has the category `custom-payment`, but `--filter custom-payment-gateway` still selects it by file name. To read one specific custom log, filter on its logger name (e.g. `--filter custom-PimTaxImport`); to sweep them all, use `--filter custom-`. `--filter` replaces the default `error`/`customerror` set rather than adding to it, and when `b2c logs get` finds no entries it lists the `custom-*` logs that exist.
 
@@ -292,7 +292,7 @@ b2c logs search --lcql 'thread:"ErpOrderExport"' --from 2026-12-01T02:00:00Z --t
 
 Without the Logs API, and with WebDAV access to the logs, `b2c logs get --search Product-Show` (or the job ID) matches the raw log file line, which includes the thread; it returns a sample without a total.
 
-Metrics count every request, while logs hold only what was logged, so the counts won't match and no entries doesn't mean no requests. The `b2c-ops` runbooks' signal joins reference (`skill://b2c-production-triage/references/signal-joins.md`) covers joining metrics, logs, and job runs during an incident.
+Metrics count every request, while logs hold only what was logged, so the counts won't match and no entries doesn't mean no requests.
 
 ## More Commands
 
@@ -302,4 +302,3 @@ See `b2c logs --help` for all available commands and options.
 
 - `skill://b2c-webdav` - Direct WebDAV file access for downloading full log files
 - `skill://b2c-config` - Verify configuration and credentials
-- `skill://b2c-logging` - Authoring side: how server-side code creates custom logger categories that produce `custom-*` log files

@@ -28,7 +28,7 @@ The CLI auto-discovers the target instance and credentials from `SFCC_*` environ
 
 With only a server configured, the first command opens a browser for the user to sign in with their Account Manager account and waits until they do; tell the user to finish signing in. Their Business Manager roles decide access, and a 403 names the missing permission (for example `WebDAV_Manage_Customization` for `Cartridges`). Code goes to the active code version; activating one (`code activate`, `--activate`, `--reload`) needs an API client.
 
-**Staging code upload needs a client certificate.** Staging instances normally require two-factor (mTLS) code upload, so a deploy without a certificate fails, usually with `403 Forbidden` on writes under `Cartridges`. Set `certificate` and `certificate-passphrase` (`SFCC_CERTIFICATE`, `SFCC_CERTIFICATE_PASSPHRASE`). Legacy realms use a certificate signed by a CA bundle from Salesforce Support and the `cert.staging.*` WebDAV hostname. Hyperforce realms use a CA the user registers through eCDN (`skill://b2c-ecdn`, `b2c ecdn mtls`). See [Two-Factor Authentication](https://salesforcecommercecloud.github.io/b2c-developer-tooling/guide/configuration.md#two-factor-authentication-mtls).
+**Staging code upload needs a client certificate.** Staging instances normally require two-factor (mTLS) code upload, so a deploy without a certificate fails, usually with `403 Forbidden` on writes under `Cartridges`. Set `certificate` and `certificate-passphrase` (`SFCC_CERTIFICATE`, `SFCC_CERTIFICATE_PASSPHRASE`). Legacy realms use a certificate signed by a CA bundle from Salesforce Support and the `cert.staging.*` WebDAV hostname. Hyperforce realms use a CA the user registers through eCDN (`b2c ecdn mtls`). See [Two-Factor Authentication](https://salesforcecommercecloud.github.io/b2c-developer-tooling/guide/configuration.md#two-factor-authentication-mtls).
 
 **Reload needs a second code version.** `--reload` toggles activation through another code version. If the instance has only one, create an empty one first (`b2c webdav mkdir --root cartridges version2`).
 
@@ -163,4 +163,3 @@ See `b2c code --help` for a full list of available commands and options in the `
 - `skill://b2c-sites` - Manage site cartridge paths (list, add, remove, set active cartridges)
 - `skill://b2c-scapi-custom` - Check Custom API registration status after deployment
 - `skill://b2c-webdav` - Low-level file operations (delete cartridges, list files)
-- `skill://b2c-custom-api-development` - Creating Custom API endpoints

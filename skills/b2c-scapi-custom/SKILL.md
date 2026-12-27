@@ -9,8 +9,7 @@ description: Check custom SCAPI endpoint registration status using the b2c CLI. 
 Use the `b2c` CLI plugin to manage SCAPI Custom API endpoints and check their registration status.
 
 When B2C MCP is available, prefer `scapi_custom_apis_get_status` for registration
-and `scapi_schemas_list` for live contracts. For Admin custom API execution, read
-`skill://b2c-mcp-scapi/SKILL.md`; fetch the contract through `scapi.request` in the
+and `scapi_schemas_list` for live contracts. For Admin custom API execution, fetch the contract through `scapi.request` in the
 program before calling its endpoints. Schema reads need `sfcc.scapi-schemas`;
 execution needs the declared `c_*` scope. Shopper execution is unsupported.
 
@@ -119,9 +118,8 @@ b2c auth token \
   --auth-scope c_my_admin_scope
 ```
 
-A token missing the tenant scope returns 403. See `skill://b2c-custom-api-development` (Testing Reference) for full request examples.
+A token missing the tenant scope returns 403.
 
 ## Related Skills
 
-- `skill://b2c-custom-api-development` - Creating Custom API endpoints (schema, script, mapping)
 - `skill://b2c-code` - Deploying and activating code versions (triggers registration)
