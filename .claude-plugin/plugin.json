@@ -1,7 +1,7 @@
 {
   "name": "b2c-cli-stack",
   "displayName": "b2c-cli-stack",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Salesforce B2C Commerce CLI skills for omp and Claude Code, read on demand through one mode skill and playbooks. A vendored copy of the b2c-cli skills of SalesforceCommerceCloud/b2c-developer-tooling; NOTICE.md records the source.",
   "author": {
     "name": "Dmytro Lutsyk",
