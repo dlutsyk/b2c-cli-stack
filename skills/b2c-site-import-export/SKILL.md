@@ -19,8 +19,7 @@ values normally make credential flags and manual `dw.json` reads unnecessary.
 For resolution issues, use `skill://b2c-config`.
 
 Use the CLI for XML imports and exports, including settings absent from SCAPI
-contracts. Without a terminal, MCP `site_archive_import` imports XML given as text
-(`skill://b2c-mcp-site-import/SKILL.md`); it does not export. MCP `scapi_execute` can
+contracts. Without a terminal, MCP `site_archive_import` imports XML given as text; it does not export. MCP `scapi_execute` can
 manage supported Admin fields; a metadata record alone does not prove that
 promotion discounts or targeting rules are configured.
 
@@ -54,9 +53,6 @@ review and trim before committing, preserving XSD-required fields.
 - Attribute/type XML patterns: [metadata XML](references/METADATA-XML.md).
 - Remote imports, size splitting, and import-set options: [import options](references/IMPORT-OPTIONS.md).
 - Export flags, data units, and compact JSON results: the export reference in the `b2c-job` skill.
-- Ordered migrations, naming, history, and recovery: `skill://b2c-import-set-migrations`.
-- Service configuration XML: `skill://b2c-webservices`.
-- Sample storefront datasets and new-instance setup: `skill://b2c-setup`.
 
 Jobs prefer SCAPI; `--api-backend auto` can fall back to OCAPI on supported
 rejections. Archive transfer uses WebDAV in either case. For job scopes, backend

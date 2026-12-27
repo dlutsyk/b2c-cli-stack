@@ -192,7 +192,7 @@ b2c docs search "import price"
 b2c docs search ExportInventoryLists --category job-step
 ```
 
-For how standard steps fit into job flows — chaining with custom steps, IMPEX file hand-off, and when to use an in-flow step vs. the CLI equivalent — see the `skill://b2c-custom-job-steps` and `skill://b2c-job` skills.
+For how standard steps fit into job flows — chaining with custom steps, IMPEX file hand-off, and when to use an in-flow step vs. the CLI equivalent — see the `skill://b2c-job` skill.
 
 ### Download Documentation
 

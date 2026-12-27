@@ -6,7 +6,7 @@ A runtime error or wrong behavior on a B2C instance, with an unknown cause.
 
 1. Resolve the target: instance, site, and a fixed UTC time window. If the target or credentials are unclear, read `skill://b2c-config`.
 2. Reproduce the failure, or take the reported window. Read `skill://b2c-logs`. Find the first error, then trace the request by its request ID.
-3. To find the code that serves a URL, read `skill://b2c-project`. To look up a Script API class, read `skill://b2c-docs`.
+3. To look up a Script API class, read `skill://b2c-docs`.
 4. If the logs do not show the cause, debug on a sandbox with `skill://b2c-debug`. A breakpoint pauses requests, so never set one on production.
 5. Write the cause down with the log line or the variable value that proves it. Fix it at the cause.
 6. Deploy the fix with `skill://b2c-code`, run the same reproduction, and confirm that the error no longer appears in the log.

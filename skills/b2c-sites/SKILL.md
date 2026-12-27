@@ -76,7 +76,7 @@ b2c sites cartridges list --site-id RefArch --json
 
 **Site archive imports reset the path.** A `sites/<site-id>/site.xml` imported without `<custom-cartridges>` clears the site's cartridge path. Include `<custom-cartridges>` in any `site.xml` you import (for example, one that only changes the storefront status), or set the path again afterwards.
 
-Site and Business Manager cartridge paths replicate from staging with the site (`skill://b2c-replication`), so on production and development set them on staging and replicate.
+Site and Business Manager cartridge paths replicate from staging with the site, so on production and development set them on staging and replicate.
 
 When OCAPI direct permissions for `/sites/*/cartridges` are unavailable, cartridge commands automatically fall back to site archive import/export. Business Manager (`--bm`) updates use SCAPI (`sfcc.sites.rw`), then site archive import; OCAPI can't update the BM site.
 

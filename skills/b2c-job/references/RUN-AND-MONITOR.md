@@ -59,8 +59,7 @@ auth/capability rejections (invalid scope, 401/403/404/405/406/415); if OCAPI th
 fails, the error shows both, with "The SCAPI attempt was rejected first: ...". An OCAPI
 "isn't allowed for the current client" means the client has no OCAPI job permission.
 
-From MCP code mode, the same job is a SCAPI `createJobExecution` call; see
-`skill://b2c-mcp-scapi/references/jobs.md` (section "Start a job").
+From MCP code mode, the same job is a SCAPI `createJobExecution` call.
 
 ### Standard (System) Job Steps
 
@@ -77,7 +76,7 @@ b2c docs read ImportCatalog
 b2c docs search "export inventory"
 ```
 
-**In-flow standard step vs. CLI command.** Some standard steps overlap with CLI commands — for instance, the standard catalog/site import steps vs. `b2c job import` (which itself runs the `sfcc-site-archive-import` system job). Use an **in-flow standard step** when the file is already staged on the instance or produced by an earlier step in the same flow (no round-trip, runs on a BM schedule). Use the **CLI** when moving data between your machine and the instance (uploading a local archive, downloading an export, or scripting from CI). For chaining custom + standard steps and IMPEX file hand-off, see the `skill://b2c-custom-job-steps` skill.
+**In-flow standard step vs. CLI command.** Some standard steps overlap with CLI commands — for instance, the standard catalog/site import steps vs. `b2c job import` (which itself runs the `sfcc-site-archive-import` system job). Use an **in-flow standard step** when the file is already staged on the instance or produced by an earlier step in the same flow (no round-trip, runs on a BM schedule). Use the **CLI** when moving data between your machine and the instance (uploading a local archive, downloading an export, or scripting from CI).
 
 ### View Job Logs
 
