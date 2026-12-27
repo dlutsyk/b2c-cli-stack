@@ -37,6 +37,13 @@ Do not install the upstream `b2c-cli` plugin next to this one. It loads every de
 /plugin install b2c-cli-stack@b2c-cli-stack
 ```
 
+Or from the shell:
+
+```
+claude plugin marketplace add dlutsyk/b2c-cli-stack
+claude plugin install b2c-cli-stack@b2c-cli-stack
+```
+
 Start a new session. You can start the router with `/b2c-cli-stack:b2c-cli-mode`.
 
 ## Update from upstream
