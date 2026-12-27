@@ -30,7 +30,7 @@ b2c job import existing-archive.zip --remote
 
 ### Apply an Ordered, Idempotent Import Set
 
-Use `job import-set` when site import/export archives must be applied in order and skipped after the instance records their successful import. By default, the command reads discovered cartridge metadata first and the migrations directory second. This section is a summary; for the full migration workflow — source exclusions, post-import README notes, import history, set IDs, CI/CD patterns, and recovery — use the dedicated `skill://b2c-import-set-migrations` skill.
+Use `job import-set` when site import/export archives must be applied in order and skipped after the instance records their successful import. By default, the command reads discovered cartridge metadata first and the migrations directory second.
 
 Cartridge metadata supports two project layouts:
 

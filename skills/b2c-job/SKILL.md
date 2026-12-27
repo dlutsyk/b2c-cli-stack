@@ -6,8 +6,7 @@ description: Run existing B2C Commerce jobs, monitor executions, inspect failure
 
 # Run and Monitor Jobs
 
-Use `b2c job` for existing jobs. To create job steps or author `jobs.xml`, use
-`skill://b2c-custom-job-steps`. If `b2c` is unavailable, use `npx @salesforce/b2c-cli`.
+Use `b2c job` for existing jobs. If `b2c` is unavailable, use `npx @salesforce/b2c-cli`.
 
 ## Configuration and tool choice
 
@@ -18,7 +17,7 @@ Use `--project-directory` when running outside the target project. Inspect with
 Override configured values only when needed. For resolution issues, use `skill://b2c-config`.
 
 No dedicated MCP job tool exists. In an MCP session, start, wait for, and review
-jobs in code mode (`skill://b2c-mcp-scapi/references/jobs.md`); use the CLI
+jobs in code mode; use the CLI
 for archive transfer (import/export) and when running from a terminal.
 
 ## Run and inspect
@@ -62,9 +61,6 @@ Read only the relevant reference:
 - Import remote archives or directory subsets: [import options](references/IMPORT.md).
 - Choose export data units or output paths: [export](references/EXPORT.md).
 - Author/validate XML and verify imported settings: `skill://b2c-site-import-export`.
-- Apply ordered, tracked migrations: `skill://b2c-import-set-migrations`.
-- Automate code or data replication from staging with a custom job: `skill://b2c-replication`.
-- Move a Storefront Next storefront to another instance: `skill://b2c-storefronts`.
 
 ## Output
 

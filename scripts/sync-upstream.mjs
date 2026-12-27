@@ -4,12 +4,13 @@ import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { dropUnbundled } from "./references.mjs";
 
 const USAGE = `Usage: node scripts/sync-upstream.mjs <path-to-b2c-developer-tooling-clone>
 
 Replaces every vendored skill in skills/ with the upstream copy. Keeps skills/b2c-cli-mode.
 Sets disable-model-invocation on each skill, rewrites collection-qualified skill
-references to flat skill://<name> URLs, drops evals/, writes skills/b2c-cli-mode/catalog.md
+references to flat skill://<name> URLs, drops mentions of skills that are not vendored, drops evals/, writes skills/b2c-cli-mode/catalog.md
 and .upstream-sha.
 
 Exit codes:
@@ -20,11 +21,17 @@ Exit codes:
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SKILLS = join(ROOT, "skills");
 const OWN_SKILL = "b2c-cli-mode";
+// b2c-cli skills this plugin leaves out. Their mentions are listed in references.mjs.
+const EXCLUDED = new Set(
+  "am bm-users-roles cap cip ecdn import-set-migrations metrics mrt project replication setup storefronts"
+    .split(" ")
+    .map((name) => `b2c-${name}`),
+);
 const SKIPPED_DIRS = new Set(["evals"]);
 
 // [collection, folder in the upstream clone that holds <skill>/SKILL.md]. Other upstream collections are not vendored.
 const SOURCES = [["b2c-cli", "skills/b2c-cli/skills"]];
-// Skills here link to skills of these collections. Rewrite those links to flat URLs, so they resolve when b2c-stack is installed too.
+// Skills here link to skills of these collections. Flatten those links; mentions of skills not vendored are removed afterwards.
 const LINKED_COLLECTIONS = ["b2c", "b2c-cli", "b2c-ops", "b2c-agentic", "storefront-next", "mcp", "cap-dev"];
 
 const skillDirs = (folder) =>
@@ -82,7 +89,7 @@ function main() {
   const upstream = resolve(args[0]);
 
   const found = SOURCES.map(([collection, folder]) => [collection, join(upstream, folder)]).map(
-    ([collection, folder]) => [collection, folder, skillDirs(folder)],
+    ([collection, folder]) => [collection, folder, skillDirs(folder).filter((name) => !EXCLUDED.has(name))],
   );
   const names = found.flatMap(([, , dirs]) => dirs);
   const duplicate = names.find((name, i) => names.indexOf(name) !== i);
@@ -91,7 +98,8 @@ function main() {
 
   for (const entry of readdirSync(SKILLS)) if (entry !== OWN_SKILL) rmSync(join(SKILLS, entry), { recursive: true });
 
-  const rewrite = referenceRewriter(LINKED_COLLECTIONS);
+  const flatten = referenceRewriter(LINKED_COLLECTIONS);
+  const rewrite = (text) => dropUnbundled(flatten(text));
   const catalog = [];
   for (const [collection, folder, dirs] of found) {
     for (const name of dirs) {
